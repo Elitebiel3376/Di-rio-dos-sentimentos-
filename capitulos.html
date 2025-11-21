@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítulos do Jogo</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ff4d6d, #1a1a1a);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    h1 {
+        margin-bottom: 40px;
+        font-size: 2.5rem;
+        text-shadow: 2px 2px #000;
+    }
+
+    .capitulo {
+        background-color: #ff4d6d;
+        padding: 20px 40px;
+        margin: 15px;
+        border-radius: 15px;
+        font-size: 1.5rem;
+        width: 250px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+
+    .capitulo:hover:not(.bloqueado) {
+        background-color: #ff1a3c;
+        transform: scale(1.05);
+    }
+
+    .bloqueado {
+        background-color: #555;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    footer {
+        position: absolute;
+        bottom: 20px;
+        font-size: 0.9rem;
+        color: #ccc;
+    }
+
+    @media(max-width: 600px) {
+        h1 {
+            font-size: 2rem;
+        }
+
+        .capitulo {
+            width: 80%;
+            font-size: 1.2rem;
+            padding: 15px 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>Capítulos do Jogo</h1>
+
+<div id="cap1" class="capitulo">Capítulo 1</div>
+<div id="cap2" class="capitulo bloqueado">Capítulo 2</div>
+<div id="cap3" class="capitulo bloqueado">Capítulo 3</div>
+<div id="cap4" class="capitulo bloqueado">Capítulo 4</div>
+
+<footer>© 2025 Jogo Doki Doki</footer>
+
+<script>
+    // Função para atualizar o estado dos capítulos
+    function atualizarCapitulos() {
+        const cap1Concluido = localStorage.getItem('cap1') === 'concluido';
+        const cap2Concluido = localStorage.getItem('cap2') === 'concluido';
+        const cap3Concluido = localStorage.getItem('cap3') === 'concluido';
+
+        const cap2 = document.getElementById('cap2');
+        const cap3 = document.getElementById('cap3');
+        const cap4 = document.getElementById('cap4');
+
+        if (cap1Concluido) cap2.classList.remove('bloqueado');
+        if (cap2Concluido) cap3.classList.remove('bloqueado');
+        if (cap3Concluido) cap4.classList.remove('bloqueado');
+    }
+
+    // Inicializa os capítulos
+    atualizarCapitulos();
+
+    // Eventos de clique
+    document.getElementById('cap1').addEventListener('click', function() {
+        window.location.href = 'cap1.html';
+    });
+
+    document.getElementById('cap2').addEventListener('click', function() {
+        if (!this.classList.contains('bloqueado')) window.location.href = 'cap2.html';
+    });
+
+    document.getElementById('cap3').addEventListener('click', function() {
+        if (!this.classList.contains('bloqueado')) window.location.href = 'cap3.html';
+    });
+
+    document.getElementById('cap4').addEventListener('click', function() {
+        if (!this.classList.contains('bloqueado')) window.location.href = 'cap4.html';
+    });
+</script>
+
+</body>
+</html>

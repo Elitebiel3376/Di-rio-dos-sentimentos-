@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítulo 2 - O Clube do Terror</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background-color: #000;
+        color: #fff;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    #texto {
+        max-width: 700px;
+        padding: 20px;
+        background-color: rgba(30,30,30,0.8);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+        line-height: 1.5rem;
+        min-height: 80px;
+    }
+
+    #inputNome, #textareaPoema {
+        padding: 10px;
+        font-size: 1.1rem;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        margin-top: 15px;
+        width: 80%;
+        max-width: 500px;
+    }
+
+    #inputNome:focus, #textareaPoema:focus {
+        outline: 2px solid #ff4d6d;
+    }
+
+    .botao {
+        background-color: #ff4d6d;
+        color: #fff;
+        border: none;
+        padding: 10px 30px;
+        margin-top: 15px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .botao:hover {
+        background-color: #ff1a3c;
+        transform: scale(1.05);
+    }
+
+    .escolha {
+        margin: 10px;
+        background-color: #222;
+        border-radius: 10px;
+        padding: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .escolha:hover {
+        background-color: #444;
+    }
+</style>
+</head>
+<body>
+
+<div id="texto"></div>
+
+<div id="escolhasContainer" style="display:none;"></div>
+<div id="poemaContainer" style="display:none;">
+    <textarea id="textareaPoema" rows="5" placeholder="Escreva seu poema..."></textarea>
+    <button class="botao" id="btnPoema">Enviar</button>
+</div>
+
+<!-- Música de fundo -->
+<audio id="musicaFundo" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+</audio>
+
+<script>
+let nome = localStorage.getItem('nome') || "Jogador";
+const texto = document.getElementById('texto');
+const escolhasContainer = document.getElementById('escolhasContainer');
+const poemaContainer = document.getElementById('poemaContainer');
+const textareaPoema = document.getElementById('textareaPoema');
+const musica = document.getElementById('musicaFundo');
+
+// Configurações do áudio
+musica.volume = 0.2;
+// Para navegadores que bloqueiam autoplay
+window.addEventListener('click', () => musica.play());
+
+function digitarMensagem(mensagem, callback) {
+    texto.innerHTML = "";
+    let i = 0;
+    let interval = setInterval(() => {
+        texto.innerHTML += mensagem.charAt(i);
+        i++;
+        if (i >= mensagem.length) {
+            clearInterval(interval);
+            if (callback) callback();
+        }
+    }, 35);
+}
+
+// Início do Capítulo 2
+digitarMensagem(`Você entra no clube. A porta fecha sozinha com um rangido alto.\nTudo parece igual, mas sua mente lembra: Akemi não está mais aqui.\n\n"Tudo parece normal… mas minha mente grita que algo está errado. Akemi… desapareceu. O ar é pesado, e as sombras parecem se mover, observando cada passo meu."`, () => {
+    setTimeout(() => {
+        digitarMensagem(`Sayuri (sorrindo): "Que bom que você voltou, ${nome}. Chegou cedo hoje!"\nHina (alegre, risada perturbadora): "Hehehe! Que bom te ver de novo… parece que tudo está normal, não é?"\nMika (observando em silêncio): "..."`, mostrarEscolhasInicial);
+    }, 1000);
+});
+
+// Escolhas iniciais
+function mostrarEscolhasInicial() {
+    const opcoes = [
+        "Perguntar diretamente sobre Akemi.",
+        "Ignorar e se sentar.",
+        "Observar as meninas antes de falar."
+    ];
+    escolhasContainer.innerHTML = "";
+    opcoes.forEach((opcao,index)=>{
+        let btn = document.createElement('div');
+        btn.classList.add('escolha');
+        btn.textContent = opcao;
+        btn.addEventListener('click', ()=>escolherInicial(index));
+        escolhasContainer.appendChild(btn);
+    });
+    escolhasContainer.style.display="block";
+}
+
+function escolherInicial(index) {
+    escolhasContainer.style.display="none";
+    if(index===0){
+        digitarMensagem(`Você: "E Akemi? Não a vi hoje… o que aconteceu com ela?"\nSayuri (calma): "Ah… ela não pôde vir hoje. Coisas da família."\nHina (sorriso estranho): "Hehehe… ela se atrasou, mas logo aparece."\nMika: "...não fale sobre isso de novo."\n\n"Eles estão mentindo. Akemi… não vai voltar. Mas todos fingem que nada aconteceu. Um arrepio percorre minha espinha."`, mostrarExploracao);
+    } else if(index===1){
+        digitarMensagem(`Você se senta, mas não consegue relaxar.\nO silêncio é intenso, quase sufocante.\nSussurros surgem do nada: "Ele lembra… ele sabe… não deveria estar aqui…"\nAs sombras na sala se contorcem, formando figuras humanas que desaparecem quando você olha diretamente.`, mostrarExploracao);
+    } else if(index===2){
+        digitarMensagem(`Hina brinca com canetas, mas seus movimentos estão exagerados, quase mecânicos.\nMika permanece imóvel, com olhar penetrante.\nSayuri escreve algo no caderno sem olhar para ninguém, palavras desaparecendo misteriosamente.\nNo chão, rabiscos vermelhos formam a palavra "PRÓXIMA", mas desaparecem quando você se aproxima.`, mostrarExploracao);
+    }
+}
+
+// Exploração da sala
+function mostrarExploracao() {
+    digitarMensagem(`Enquanto espera, você nota:\n- Uma sombra no canto se movendo sem origem.\n- Folhas caídas no chão com palavras como: "Você viu… Eles vêm…"\n- O caderno de Sayuri começa a tremer levemente, emitindo um calor estranho.\n- Hina sorri, mas o sorriso se contorce, mostrando dentes incomuns por frações de segundo.\n\n"Meu peito aperta. Akemi… desapareceu. E ainda assim todos fingem normalidade. Algo aqui está errado… muito errado."`, mostrarPoema);
+}
+
+// Atividade do poema
+function mostrarPoema() {
+    digitarMensagem(`Sayuri: "Hoje vamos escrever novamente. Quero que todos expressem sentimentos profundos. Cada palavra tem um peso… especialmente para aqueles que lembram do passado."\nHina (sorrindo de forma distorcida): "Hehehe… vamos ver se você consegue escrever algo interessante. Talvez tão interessante quanto ontem…"\nMika: "...Eles gostam de cada letra que você escreve."\nO caderno vibra quando você o pega.\nO ar fica pesado. Um sussurro distante: "Você será o próximo…"`, () => {
+        poemaContainer.style.display="block";
+        textareaPoema.focus();
+    });
+}
+
+// Escolhas durante a escrita e envio do poema
+document.getElementById('btnPoema').addEventListener('click', () => {
+    const poema = textareaPoema.value.trim();
+    if(poema==="") return;
+    poemaContainer.style.display="none";
+
+    digitarMensagem(`Enquanto você digita, luzes piscam e sombras se alongam.\nPalavras do seu poema surgem no ar: "PRÓXIMA VÍTIMA"\nRisadas metálicas ecoam.\nHina observa cada letra com olhar fixo e grotesco.\nO caderno esquenta e esfria alternadamente.\nSussurros: "Não devia escrever… eles vêm…"`, mostrarClimax);
+});
+
+// Clímax e morte de Hina
+function mostrarClimax() {
+    digitarMensagem(`Sayuri (sorrindo): "Muito bom… realmente expressivo, ${nome}."\nHina: "Hehehe… acho que chegou a minha vez…"\nLuzes piscam fortemente.\nUm vento gelado atravessa a sala.\nHina se contorce, como se mãos invisíveis a puxassem.\nUm grito estrangulado ecoa.\nSombras surgem do chão e se enrolam em torno de Hina.`, mostrarFim);
+}
+
+function mostrarFim() {
+    digitarMensagem(`Quando a luz retorna:\nHina está caída, imóvel, olhos completamente negros.\nUm rastro escuro se estende do corpo até a parede, formando a palavra "PRÓXIMA".\nSayuri continua sorrindo, mas agora o sorriso é mortal.\nMika não se move, apenas observa, fria.\n\n"O clube… está vivo. Akemi… Hina… e eu… sou o próximo alvo. Não há escapatória."`, () => {
+        localStorage.setItem('cap2','concluido');
+        setTimeout(()=>{
+            texto.innerHTML += "\n\nCapítulo concluído! Clique aqui para continuar.";
+            texto.style.cursor="pointer";
+            texto.addEventListener('click', ()=>{
+                window.location.href="capitulos.html";
+            });
+        },1000);
+    });
+}
+</script>
+
+</body>
+</html>

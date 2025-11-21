@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítulo 3 - O Clube do Terror</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background-color: #000;
+        color: #fff;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    #texto {
+        max-width: 700px;
+        padding: 20px;
+        background-color: rgba(30,30,30,0.8);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+        line-height: 1.5rem;
+        min-height: 80px;
+    }
+
+    #textareaPoema {
+        padding: 10px;
+        font-size: 1.1rem;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        margin-top: 15px;
+        width: 80%;
+        max-width: 500px;
+    }
+
+    #textareaPoema:focus {
+        outline: 2px solid #ff4d6d;
+    }
+
+    .botao {
+        background-color: #ff4d6d;
+        color: #fff;
+        border: none;
+        padding: 10px 30px;
+        margin-top: 15px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .botao:hover {
+        background-color: #ff1a3c;
+        transform: scale(1.05);
+    }
+
+    .escolha {
+        margin: 10px;
+        background-color: #222;
+        border-radius: 10px;
+        padding: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .escolha:hover {
+        background-color: #444;
+    }
+</style>
+</head>
+<body>
+
+<div id="texto"></div>
+<div id="escolhasContainer" style="display:none;"></div>
+<div id="poemaContainer" style="display:none;">
+    <textarea id="textareaPoema" rows="5" placeholder="Escreva seu poema..."></textarea>
+    <button class="botao" id="btnPoema">Enviar</button>
+</div>
+
+<!-- Música de fundo -->
+<audio id="musicaFundo" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+</audio>
+
+<script>
+let nome = localStorage.getItem('nome') || "Jogador";
+const texto = document.getElementById('texto');
+const escolhasContainer = document.getElementById('escolhasContainer');
+const poemaContainer = document.getElementById('poemaContainer');
+const textareaPoema = document.getElementById('textareaPoema');
+const musica = document.getElementById('musicaFundo');
+
+// Configuração do áudio
+musica.volume = 0.2;
+window.addEventListener('click', () => musica.play());
+
+function digitarMensagem(mensagem, callback) {
+    texto.innerHTML = "";
+    let i = 0;
+    let interval = setInterval(() => {
+        texto.innerHTML += mensagem.charAt(i);
+        i++;
+        if (i >= mensagem.length) {
+            clearInterval(interval);
+            if (callback) callback();
+        }
+    }, 35);
+}
+
+// Início do Capítulo 3
+digitarMensagem(`Você entra no clube, tremendo.\nA sala está exatamente como ontem, mas a ausência de Hina é perceptível.\n\n"Hina… ela se foi. E Akemi… também. Ainda assim, Sayuri e Mika fingem normalidade. Meu coração sabe: algo mais virá."`, () => {
+    setTimeout(() => {
+        digitarMensagem(`Sayuri (sorrindo suavemente): "Bem-vindo de volta, ${nome}. Parece cansado… talvez devesse escrever algo para se acalmar."\nMika (olhando diretamente para você, imóvel): "...Você lembra, não é?"\nO silêncio pesa, e pequenas sombras dançam nas paredes.`, mostrarEscolhasInicial);
+    }, 1000);
+});
+
+// Escolhas iniciais do Capítulo 3
+function mostrarEscolhasInicial() {
+    const opcoes = [
+        "Perguntar diretamente sobre Hina.",
+        "Ignorar e se sentar.",
+        "Observar Mika antes de fazer qualquer movimento."
+    ];
+    escolhasContainer.innerHTML = "";
+    opcoes.forEach((opcao,index)=>{
+        let btn = document.createElement('div');
+        btn.classList.add('escolha');
+        btn.textContent = opcao;
+        btn.addEventListener('click', ()=>escolherInicial(index));
+        escolhasContainer.appendChild(btn);
+    });
+    escolhasContainer.style.display="block";
+}
+
+function escolherInicial(index) {
+    escolhasContainer.style.display="none";
+    if(index===0){
+        digitarMensagem(`Você: "Hina… ela não está aqui. O que aconteceu com ela?"\nSayuri (sorrindo, frio): "Ah… ela não pôde vir hoje. Coisas pessoais, você sabe."\nMika (olhando fixamente): "...Você sabe mais do que devia."\nO protagonista sente que ela está testando sua memória, forçando-o a se lembrar da verdade.`, mostrarPoema);
+    } else if(index===1){
+        digitarMensagem(`Você se senta, mas não consegue relaxar.\nSussurros surgem do nada: "Você lembra… eles veem você… ele(a) será o próximo…"\nAs sombras parecem se mover em direção ao caderno que você segura, como se quisessem arrancar algo de dentro dele.`, mostrarPoema);
+    } else if(index===2){
+        digitarMensagem(`Mika permanece imóvel, olhando você fixamente.\nPequenos arrepios percorrem sua espinha; ela parece ler cada pensamento seu.\nAs sombras em torno dela começam a se distorcer.\n"Se eu olhar muito para ela, algo vai acontecer… mas se não olhar, vou perder o controle da situação. Ela sabe."`, mostrarPoema);
+    }
+}
+
+// Atividade do poema do Capítulo 3
+function mostrarPoema() {
+    digitarMensagem(`Sayuri: "Hoje vamos escrever algo mais profundo. Quero que cada palavra seja sincera… ou perigosa."\nMika (sussurrando quase inaudível): "...Cada letra tem poder. Cada frase pode decidir quem permanece."\nO protagonista sente o ar pesado. O caderno vibra e esfria alternadamente.`, () => {
+        poemaContainer.style.display="block";
+        textareaPoema.focus();
+    });
+}
+
+// Envio do poema
+document.getElementById('btnPoema').addEventListener('click', () => {
+    const poema = textareaPoema.value.trim();
+    if(poema==="") return;
+    poemaContainer.style.display="none";
+
+    digitarMensagem(`Enquanto você escreve:\n- Palavras do poema surgem flutuando no ar: "PRÓXIMA VÍTIMA"\n- Risadas metálicas ecoam pela sala.\n- Hologramas de sombras de Akemi e Hina aparecem brevemente e desaparecem.\n- Pequenas gotejadas de tinta escura surgem no caderno, formando frases: "VOCÊ NÃO ESCAPA"\n- Mika pisca lentamente, olhos brilhando com algo sobrenatural.`, mostrarClimax);
+});
+
+// Clímax e morte de Mika
+function mostrarClimax() {
+    digitarMensagem(`Sayuri (sorrindo, mortal): "Muito bom… sua escrita está se tornando poderosa, ${nome}."\nMika: "...Eles vêm por mim agora… e você, ${nome}, não vai escapar."\nLuzes piscam intensamente.\nUm vento gelado atravessa a sala, apagando algumas luzes.\nSombras negras se levantam do chão e se enrolam em torno de Mika.\nEla tenta gritar, mas a voz se perde em um eco distorcido.`, mostrarFim);
+}
+
+function mostrarFim() {
+    digitarMensagem(`Quando a luz retorna:\nMika está caída, imóvel, olhos totalmente negros.\nUm rastro escuro conecta seu corpo à parede, formando a palavra "VOCÊ".\nSayuri continua sorrindo, mas agora é um sorriso que transcende a humanidade — é aterrorizante.\n\n"O clube… está vivo. Akemi… Hina… Mika… todos se foram. E eu… eu sou o próximo alvo. Cada poema que escrevo… cada palavra… aproxima algo sombrio. Não há escapatória."`, () => {
+        localStorage.setItem('cap3','concluido');
+        setTimeout(()=>{
+            texto.innerHTML += "\n\nCapítulo concluído! Clique aqui para continuar.";
+            texto.style.cursor="pointer";
+            texto.addEventListener('click', ()=>{
+                window.location.href="capitulos.html";
+            });
+        },1000);
+    });
+}
+</script>
+
+</body>
+</html>

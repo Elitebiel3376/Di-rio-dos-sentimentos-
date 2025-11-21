@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítulo 1 - Clube da Literatura</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background-color: #000;
+        color: #fff;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    #texto {
+        max-width: 700px;
+        padding: 20px;
+        background-color: rgba(30,30,30,0.8);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+        line-height: 1.5rem;
+        min-height: 80px;
+    }
+
+    #inputNome, #textareaPoema {
+        padding: 10px;
+        font-size: 1.1rem;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        margin-top: 15px;
+        width: 80%;
+        max-width: 500px;
+    }
+
+    #inputNome:focus, #textareaPoema:focus {
+        outline: 2px solid #ff4d6d;
+    }
+
+    .botao {
+        background-color: #ff4d6d;
+        color: #fff;
+        border: none;
+        padding: 10px 30px;
+        margin-top: 15px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .botao:hover {
+        background-color: #ff1a3c;
+        transform: scale(1.05);
+    }
+
+    .escolha {
+        margin: 10px;
+        background-color: #222;
+        border-radius: 10px;
+        padding: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .escolha:hover {
+        background-color: #444;
+    }
+</style>
+</head>
+<body>
+
+<div id="texto"></div>
+
+<div id="inputContainer">
+    <input type="text" id="inputNome" placeholder="Digite seu nome...">
+    <button class="botao" id="btnNome">Confirmar</button>
+</div>
+
+<div id="escolhasContainer" style="display:none;"></div>
+<div id="poemaContainer" style="display:none;">
+    <textarea id="textareaPoema" rows="5" placeholder="Escreva seu poema..."></textarea>
+    <button class="botao" id="btnPoema">Enviar</button>
+</div>
+
+<!-- Música de fundo -->
+<audio id="musicaFundo" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+</audio>
+
+<script>
+let nome = "";
+let passo = 0;
+const texto = document.getElementById('texto');
+const inputContainer = document.getElementById('inputContainer');
+const btnNome = document.getElementById('btnNome');
+const escolhasContainer = document.getElementById('escolhasContainer');
+const poemaContainer = document.getElementById('poemaContainer');
+const textareaPoema = document.getElementById('textareaPoema');
+const musica = document.getElementById('musicaFundo');
+
+// Configurações do áudio
+musica.volume = 0.2; // volume inicial
+// Para navegadores que bloqueiam autoplay
+window.addEventListener('click', () => musica.play());
+
+function digitarMensagem(mensagem, callback) {
+    texto.innerHTML = "";
+    let i = 0;
+    let interval = setInterval(() => {
+        texto.innerHTML += mensagem.charAt(i);
+        i++;
+        if (i >= mensagem.length) {
+            clearInterval(interval);
+            if (callback) callback();
+        }
+    }, 40);
+}
+
+// Passo 1: Tela preta e pergunta inicial
+digitarMensagem("...olá...?", () => {
+    setTimeout(() => {
+        digitarMensagem("Antes de começarmos… como devo chamar você?", () => {
+            inputContainer.style.display = "block";
+            document.getElementById('inputNome').focus();
+        });
+    }, 500);
+});
+
+// Passo 2: Confirmar nome
+btnNome.addEventListener('click', () => {
+    nome = document.getElementById('inputNome').value.trim();
+    if(nome === "") return;
+    inputContainer.style.display = "none";
+
+    // Pisca a tela simulando travamento
+    document.body.style.backgroundColor = "#fff";
+    setTimeout(() => {
+        document.body.style.backgroundColor = "#000";
+        digitarMensagem(`Certo, ${nome}. Seja bem-vindo(a) ao Clube da Literatura...\n...mesmo que você não devesse estar aqui.`, () => {
+            setTimeout(() => {
+                entradaNoClube();
+            }, 1000);
+        });
+    }, 1000);
+});
+
+function entradaNoClube() {
+    digitarMensagem("Você abre a porta da sala. Ela fecha sozinha atrás de você.\nA sala é iluminada por apenas duas lâmpadas fracas.\nUm quadro antigo com poemas está torto — e parece observar você.\nAs quatro garotas estão lá.", () => {
+        setTimeout(() => {
+            mostrarFalaseEscolhas();
+        }, 1000);
+    });
+}
+
+function mostrarFalaseEscolhas() {
+    const falas = [
+        `Sayuri (sorrindo): "Ah! Você é o(a) ${nome}? Estávamos te esperando. Seja bem-vindo(a)."`,
+        `Hina (com energia demais): "Hehehe! Finalmente você veio! Eu estava tão ansiosa…"`,
+        `Akemi (olhando para o chão): "N-não deveria ter vindo… eles não gostam quando tem alguém novo…"`,
+        `Mika (ainda imóvel): "..."`,
+    ];
+    let i = 0;
+    function mostrarFala() {
+        if(i < falas.length) {
+            digitarMensagem(falas[i], () => {
+                i++;
+                setTimeout(mostrarFala, 800);
+            });
+        } else {
+            mostrarEscolhas();
+        }
+    }
+    mostrarFala();
+}
+
+function mostrarEscolhas() {
+    const opcoes = [
+        "Oi, pessoal! Prazer em conhecer vocês.",
+        "Essa sala é… estranha.",
+        "Quem exatamente estava me esperando?"
+    ];
+    escolhasContainer.innerHTML = "";
+    opcoes.forEach((opcao, index) => {
+        let btn = document.createElement('div');
+        btn.classList.add('escolha');
+        btn.textContent = opcao;
+        btn.addEventListener('click', () => escolherOpcao(index));
+        escolhasContainer.appendChild(btn);
+    });
+    escolhasContainer.style.display = "block";
+}
+
+function escolherOpcao(index) {
+    escolhasContainer.style.display = "none";
+    if(index === 0){
+        digitarMensagem(`Sayuri: "Que educado(a). Isso é… ótimo."\nAkemi: "…Eles vão gostar disso…"\nHina: "Hahaha! Agora ficou interessante!"\nMika: sorriso mínimo e arrepiante.`, mostrarTour);
+    } else if(index === 1){
+        digitarMensagem(`Sayuri: "Estranha? Talvez você só precise se acostumar…"\nHina: "Hahaha! Ele percebeu!"\nA lâmpada pisca.\nAkemi recua um passo.\nMika observa atentamente.`, mostrarTour);
+    } else if(index === 2){
+        digitarMensagem(`Sayuri: "O clube todo, claro."\nAkemi: "Não… não era só a gente…"\nHina: "Hehehe… ela é tão dramática…"\nUm som de algo arranhando o chão ecoa.`, mostrarTour);
+    }
+}
+
+function mostrarTour() {
+    digitarMensagem(`Sayuri puxa você para dentro:\n"Antes da atividade, deixe-me mostrar a sala."`, () => {
+        setTimeout(() => {
+            mostrarPoema();
+        }, 1000);
+    });
+}
+
+function mostrarPoema() {
+    digitarMensagem(`Agora, vamos ao nosso momento favorito… o poema!\nEscreva qualquer coisa que vier da sua mente.`, () => {
+        poemaContainer.style.display = "block";
+        textareaPoema.focus();
+    });
+}
+
+// Quando o jogador envia o poema
+document.getElementById('btnPoema').addEventListener('click', () => {
+    const poema = textareaPoema.value.trim();
+    if(poema === "") return;
+    poemaContainer.style.display = "none";
+
+    digitarMensagem(`Sayuri sorri:\n"Ótimo… seu poema ficou maravilhoso."\nHina ri, mas a risada está muito alta para ser humana.\nMika vira para a janela lentamente.`, () => {
+        setTimeout(() => {
+            fimCapitulo();
+        }, 1000);
+    });
+});
+
+function fimCapitulo() {
+    digitarMensagem(`Akemi não está mais no lugar.\nA sala esfria.\nA janela está entreaberta, balançando.\nUm vento gelado entra e apaga metade das luzes.\nO corpo de Akemi está encostado na janela.\nNa parede, escrito: "ELE ESCREVEU."`, () => {
+        localStorage.setItem('cap1', 'concluido');
+        setTimeout(() => {
+            texto.innerHTML += "\n\nCapítulo concluído! Clique aqui para continuar.";
+            texto.style.cursor = "pointer";
+            texto.addEventListener('click', () => {
+                window.location.href = "capitulos.html";
+            });
+        }, 1000);
+    });
+}
+</script>
+
+</body>
+</html>

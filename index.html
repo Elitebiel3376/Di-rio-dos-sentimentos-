@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo Doki Doki</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff4d6d, #1a1a1a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: #fff;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-shadow: 2px 2px #000;
+        }
+
+        .menu-button {
+            background-color: #ff4d6d;
+            color: #fff;
+            border: none;
+            padding: 15px 50px;
+            margin: 15px;
+            font-size: 1.5rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+        }
+
+        .menu-button:hover {
+            background-color: #ff1a3c;
+            transform: scale(1.1);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+        }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        @media(max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .menu-button {
+                padding: 12px 30px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Jogo Doki Doki</h1>
+
+    <button class="menu-button" onclick="window.location.href='jogo.html'">Iniciar Jogo</button>
+    <button class="menu-button" onclick="window.location.href='capitulos.html'">Capítulos do Jogo</button>
+    <button class="menu-button" onclick="window.location.href='configuracoes.html'">Configurações</button>
+    <button class="menu-button" onclick="window.location.href='sobre.html'">Sobre o Jogo</button>
+
+    <footer>© 2025 Jogo Doki Doki</footer>
+</body>
+</html>

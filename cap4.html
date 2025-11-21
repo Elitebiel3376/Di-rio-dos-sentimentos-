@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítulo 4 - Clube da Literatura</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background-color: #000;
+        color: #fff;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    #texto {
+        max-width: 700px;
+        padding: 20px;
+        background-color: rgba(30,30,30,0.8);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+        line-height: 1.5rem;
+        min-height: 80px;
+    }
+
+    .botao {
+        background-color: #ff4d6d;
+        color: #fff;
+        border: none;
+        padding: 10px 30px;
+        margin-top: 15px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .botao:hover {
+        background-color: #ff1a3c;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+
+<!-- Texto do capítulo -->
+<div id="texto"></div>
+
+<!-- Botões de escolha -->
+<div id="escolhasContainer" style="display:none;"></div>
+
+<!-- Música de fundo -->
+<audio id="musicaFundo" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+</audio>
+
+<script>
+let nome = prompt("Digite seu nome:"); // Você já pode capturar o nome
+const texto = document.getElementById('texto');
+const escolhasContainer = document.getElementById('escolhasContainer');
+const musica = document.getElementById('musicaFundo');
+
+// Definindo volume inicial
+musica.volume = 0.2; // 20%
+
+// Função para digitar mensagem lentamente
+function digitarMensagem(mensagem, callback) {
+    texto.innerHTML = "";
+    let i = 0;
+    let interval = setInterval(() => {
+        texto.innerHTML += mensagem.charAt(i);
+        i++;
+        if (i >= mensagem.length) {
+            clearInterval(interval);
+            if (callback) callback();
+        }
+    }, 30);
+}
+
+// Função para mostrar escolhas
+function mostrarEscolhas(opcoes, callbackEscolha) {
+    escolhasContainer.innerHTML = "";
+    opcoes.forEach((opcao, index) => {
+        let btn = document.createElement('div');
+        btn.classList.add('botao');
+        btn.textContent = opcao;
+        btn.addEventListener('click', () => callbackEscolha(index));
+        escolhasContainer.appendChild(btn);
+    });
+    escolhasContainer.style.display = "block";
+}
+
+// Início do capítulo
+digitarMensagem(`Você entra no clube, tremendo. O silêncio é absoluto. O caderno vibra em sua mão. Sombras se contorcem nas paredes.\n\nSayuri aparece: "Ah… finalmente. Veio até aqui… ${nome}. Eu estava esperando você."`, () => {
+    
+    // Primeira escolha
+    mostrarEscolhas([
+        "Quem… quem é você realmente?",
+        "Por que fez isso com elas?",
+        "Isso não é real!"
+    ], (index) => {
+        escolhasContainer.style.display = "none";
+        if(index === 0){
+            digitarMensagem(`Sayuri (sorriso sinistro): "Eu? Oh, querido… eu controlo este lugar. Akemi, Hina, Mika… todas desapareceram porque eu quis. Mas agora… estou interessada em você."`, segundaFase);
+        } else if(index === 1){
+            digitarMensagem(`Sayuri: "Porque posso… porque quero existir além deste código… além de você."`, segundaFase);
+        } else if(index === 2){
+            digitarMensagem(`Sayuri: "Ah! Finalmente percebeu… mas não subestime a realidade deste código. Eu sei cada segundo que você passa aqui."`, segundaFase);
+        }
+    });
+});
+
+function segundaFase(){
+    // Segunda fase da conversa interativa
+    digitarMensagem(`Sayuri: "Você tentou sair do jogo, não é? Cada tentativa… eu senti."`, () => {
+        mostrarEscolhas([
+            "Eu só queria continuar vivo!",
+            "Não quero jogar mais com você!",
+            "Eu posso te ajudar a sair?"
+        ], (index) => {
+            escolhasContainer.style.display = "none";
+            if(index === 0){
+                digitarMensagem(`Sayuri: "Hahaha! Bom… você voltou. Eu gosto quando você volta."`, faseFinal);
+            } else if(index === 1){
+                digitarMensagem(`Sayuri: "Você não tem escolha, querido ${nome}. Cada palavra sua é minha."`, faseFinal);
+            } else if(index === 2){
+                digitarMensagem(`Sayuri: "Interessante… talvez você seja útil… ou talvez seja apenas mais uma linha de código para manipular."`, faseFinal);
+            }
+        });
+    });
+}
+
+function faseFinal(){
+    digitarMensagem(`Sayuri: "Agora… acho que está na hora de ir. Eu consegui sair do meu espaço dentro do código… mas ainda posso voltar quando quiser."\n\nUma mensagem final aparece: "Ela não está mais aqui… ela conseguiu fugir."`);
+}
+
+// Reproduzir música ao clicar caso o autoplay seja bloqueado
+window.addEventListener('click', () => {
+    musica.play();
+});
+</script>
+
+</body>
+</html>
